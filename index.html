@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>💕 Carmella, Will You Be Mine? 💕</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Playfair+Display:wght@400;700&display=swap');
+        
+        body { font-family: 'Playfair Display', serif; }
+        .romantic-font { font-family: 'Dancing Script', cursive; }
+        
+        .heart { animation: heartbeat 1.5s infinite; }
+        @keyframes heartbeat { 0% { transform: scale(1); } 50% { transform: scale(1.3); } 100% { transform: scale(1); } }
+        
+        .floating-hearts { position: absolute; top:0; left:0; width:100%; height:100%; pointer-events:none; overflow:hidden; z-index:1; }
+        .heart-float { position: absolute; font-size: 28px; animation: floatUp 10s linear infinite; opacity: 0.75; }
+        @keyframes floatUp { 0% { transform: translateY(100vh) rotate(0deg); } 100% { transform: translateY(-100vh) rotate(360deg); } }
+        
+        .no-button { transition: all 0.3s ease; }
+        .page { transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1); }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-pink-100 via-red-50 to-purple-100 min-h-screen flex items-center justify-center overflow-hidden relative">
+
+    <div id="hearts-container" class="floating-hearts"></div>
+
+    <!-- Page 1 -->
+    <div id="page1" class="page absolute inset-0 flex flex-col items-center justify-center z-10 px-4">
+        <div class="text-center max-w-md w-full">
+            <div class="mb-8"><span class="text-8xl heart inline-block">💖</span></div>
+            <h1 class="text-5xl romantic-font text-red-600 mb-4">Hey Carmella...</h1>
+            <p class="text-2xl text-gray-700 mb-12 leading-relaxed">I've been thinking about you non-stop.<br>Will you give me a chance?</p>
+            
+            <div class="flex flex-col sm:flex-row gap-6 justify-center">
+                <button onclick="nextPage(2)" class="px-12 py-7 bg-red-500 hover:bg-red-600 text-white text-2xl rounded-3xl font-bold shadow-xl active:scale-95 transition-all">
+                    YES 💕
+                </button>
+                <button id="noBtn" class="no-button px-12 py-7 bg-gray-300 hover:bg-gray-400 text-gray-700 text-2xl rounded-3xl font-bold shadow-xl active:scale-95">
+                    Maybe later...
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Page 2 -->
+    <div id="page2" class="page hidden absolute inset-0 flex flex-col items-center justify-center z-20 bg-white/95 px-4">
+        <div class="text-center max-w-md w-full">
+            <div class="mb-8 text-7xl">💑</div>
+            <h1 class="text-6xl romantic-font text-red-500 mb-6">Let's date, Carmella?</h1>
+            <p class="text-xl text-gray-600 mb-12">I promise to make every moment magical ✨</p>
+            
+            <div class="flex flex-col sm:flex-row gap-6 justify-center">
+                <button onclick="nextPage(3)" class="px-16 py-8 bg-gradient-to-r from-pink-500 to-red-500 text-white text-3xl rounded-3xl font-bold shadow-2xl active:scale-95">
+                    YES, PLEASE! ❤️
+                </button>
+                <button onclick="goBack()" class="px-12 py-8 bg-gray-200 text-gray-700 text-2xl rounded-3xl active:scale-95">
+                    Not yet...
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Page 3: Calendar -->
+    <div id="page3" class="page hidden absolute inset-0 flex flex-col items-center justify-center z-30 bg-gradient-to-br from-purple-50 to-pink-50 px-4">
+        <div class="max-w-2xl w-full">
+            <div class="text-center mb-8">
+                <h1 class="text-5xl romantic-font text-red-600 mb-3">When should our first date be, Carmella? 🌹</h1>
+                <p class="text-lg text-gray-600">July 2026</p>
+            </div>
+            
+            <div id="calendar" class="bg-white rounded-3xl shadow-2xl p-6 mb-10 grid grid-cols-7 gap-3 text-center"></div>
+            
+            <div class="flex justify-center">
+                <button onclick="nextPage(4)" id="dateNextBtn" disabled
+                        class="px-16 py-6 bg-red-500 hover:bg-red-600 text-white text-2xl rounded-3xl font-semibold shadow-xl active:scale-95 disabled:opacity-50">
+                    Next →
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Page 4: Where -->
+    <div id="page4" class="page hidden absolute inset-0 flex flex-col items-center justify-center z-40 bg-white px-4">
+        <div class="text-center max-w-md w-full">
+            <div class="mb-10 text-8xl">📍</div>
+            <h1 class="text-5xl romantic-font text-rose-600 mb-8">Where should we go, Carmella?</h1>
+            
+            <input id="placeInput" type="text" placeholder="A cozy café... or anywhere with you ❤️"
+                   class="w-full px-8 py-6 text-xl border-2 border-pink-300 rounded-3xl focus:outline-none focus:border-red-400 placeholder-gray-400 mb-10">
+            
+            <button onclick="submitDate()" 
+                    class="w-full sm:w-auto px-20 py-6 bg-gradient-to-r from-rose-500 to-purple-500 text-white text-2xl rounded-3xl font-bold shadow-xl active:scale-95">
+                    Submit Our Date ✨
+            </button>
+        </div>
+    </div>
+
+    <!-- Page 5: Thank You -->
+    <div id="page5" class="page hidden absolute inset-0 flex flex-col items-center justify-center z-50 bg-gradient-to-br from-red-50 to-pink-100 text-center px-4">
+        <div class="max-w-lg">
+            <div class="text-8xl mb-8 animate-bounce">💖💕💗</div>
+            <h1 class="text-6xl romantic-font text-red-600 mb-6">Thank you, Carmella</h1>
+            <p class="text-3xl text-gray-700 leading-relaxed mb-12">Wala na kilig na ako.<br>I can't wait to make this real.</p>
+            <div class="text-7xl mb-10">❤️</div>
+            <p class="text-2xl romantic-font text-pink-600">I love you already 💕</p>
+            
+            <button onclick="finish()" class="mt-16 px-12 py-5 bg-white border-4 border-red-400 text-red-500 rounded-3xl text-lg font-medium hover:bg-red-50 active:scale-95">
+                Close this sweet moment
+            </button>
+        </div>
+    </div>
+
+    <script>
+        let selectedDate = null;
+        const YOUR_EMAIL = "ianklydekerbiekagawa@gmail.com";   // ← CHANGE THIS TO YOUR EMAIL
+
+        function createFloatingHearts() {
+            const container = document.getElementById('hearts-container');
+            container.innerHTML = '';
+            for (let i = 0; i < 30; i++) {
+                const heart = document.createElement('div');
+                heart.className = 'heart-float';
+                heart.textContent = ['💖','💕','💗','❤️','💘'][Math.floor(Math.random()*5)];
+                heart.style.left = Math.random() * 100 + '%';
+                heart.style.animationDuration = (Math.random() * 8 + 9) + 's';
+                heart.style.animationDelay = '-' + Math.random() * 15 + 's';
+                container.appendChild(heart);
+            }
+        }
+
+        function makeNoButtonRun() {
+            const noBtn = document.getElementById('noBtn');
+            function moveButton() {
+                const rect = noBtn.getBoundingClientRect();
+                const maxX = window.innerWidth - rect.width - 40;
+                const maxY = window.innerHeight - rect.height - 120;
+                const newX = Math.random() * maxX + 30;
+                const newY = Math.random() * maxY + 60;
+                
+                noBtn.style.position = 'fixed';
+                noBtn.style.left = newX + 'px';
+                noBtn.style.top = newY + 'px';
+            }
+            noBtn.addEventListener('click', moveButton);
+            noBtn.addEventListener('touchstart', (e) => { e.preventDefault(); moveButton(); });
+        }
+
+        function generateCalendar() {
+            const cal = document.getElementById('calendar');
+            cal.innerHTML = '';
+            const days = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+            days.forEach(d => {
+                const div = document.createElement('div');
+                div.className = 'font-semibold text-pink-600 py-2';
+                div.textContent = d;
+                cal.appendChild(div);
+            });
+
+            for (let i = 0; i < 3; i++) cal.appendChild(document.createElement('div'));
+
+            for (let day = 1; day <= 31; day++) {
+                const dayEl = document.createElement('div');
+                dayEl.className = `p-5 rounded-2xl cursor-pointer text-xl font-medium hover:bg-pink-100 transition-all active:scale-110`;
+                dayEl.textContent = day;
+                dayEl.onclick = () => {
+                    document.querySelectorAll('#calendar div').forEach(el => el.classList.remove('bg-red-500','text-white','scale-110'));
+                    dayEl.classList.add('bg-red-500','text-white','scale-110');
+                    selectedDate = day;
+                    document.getElementById('dateNextBtn').disabled = false;
+                };
+                cal.appendChild(dayEl);
+            }
+        }
+
+        function nextPage(page) {
+            document.querySelectorAll('.page').forEach(p => p.classList.add('hidden'));
+            document.getElementById(`page${page}`).classList.remove('hidden');
+            if (page === 3) generateCalendar();
+            if (page === 5) launchConfetti();
+        }
+
+        function goBack() {
+            document.querySelectorAll('.page').forEach(p => p.classList.add('hidden'));
+            document.getElementById('page1').classList.remove('hidden');
+        }
+
+        function submitDate() {
+            const place = document.getElementById('placeInput').value.trim() || "somewhere magical";
+
+            fetch('https://formsubmit.co/' + YOUR_EMAIL, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    _subject: "💕 Carmella Said YES! - Date Request",
+                    Name: "Carmella",
+                    Date: `July ${selectedDate} 2026`,
+                    Place: place,
+                    Submitted: new Date().toLocaleString(),
+                    _template: "table"
+                })
+            }).catch(() => {});
+
+            nextPage(5);
+        }
+
+        function launchConfetti() {
+            const colors = ['#ec4899', '#f43f5e', '#db2777'];
+            for (let i = 0; i < 5; i++) {
+                setTimeout(() => {
+                    confetti({ particleCount: 200, spread: 80, origin: { y: 0.6 }, colors });
+                }, i * 200);
+            }
+        }
+
+        function finish() {
+            alert("💕 Thank you for filling this out, Carmella. I hope it made you smile!");
+            window.location.reload();
+        }
+
+        window.onload = () => {
+            createFloatingHearts();
+            makeNoButtonRun();
+            console.log("%c❤️ Made with love for Carmella ❤️", "color:#f43f5e; font-size:18px");
+        };
+    </script>
+</body>
+</html>
